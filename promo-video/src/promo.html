@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>Yumiko Black Sesame Promo</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --green-900:#0b130a; --green-800:#132011; --green-700:#1d2d18; --green-600:#2b4022;
+  --gold-50:#fff6d8; --gold-200:#f6d98c; --gold-400:#e3b553; --gold-600:#b8862b; --gold-800:#7a5517;
+  --cream:#f8ecd0; --red:#b3121b;
+  --gold-text:linear-gradient(180deg,#fff7d6 0%,#f3d27e 38%,#d9a441 62%,#a8761f 100%);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Kanit,sans-serif;color:#fff;background:var(--green-900)}
+.layer{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0}
+.gold{background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{position:absolute;left:0;right:0;text-align:center}
+.shadowtxt{filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+
+/* backgrounds */
+#bgDark{background:radial-gradient(ellipse 80% 55% at 50% 45%,#2c4223 0%,#172414 45%,#0a1109 100%)}
+#bgLight{background:
+   radial-gradient(ellipse 70% 45% at 50% 50%,rgba(255,244,214,1) 0%,rgba(250,233,190,.0) 70%),
+   linear-gradient(180deg,#fbf1da 0%,#f3e0b4 55%,#e8cd8f 100%);opacity:0}
+#bgPromo{opacity:0;background:linear-gradient(180deg,#fbf6ec 0%,#f1e6d2 60%,#e6d6b8 100%)}
+#beams{opacity:0;background:
+  linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.55) 34%,transparent 40%,transparent 46%,rgba(255,255,255,.4) 50%,transparent 57%,transparent 64%,rgba(255,250,235,.45) 68%,transparent 75%);
+  mix-blend-mode:screen}
+#rays{position:absolute;left:50%;top:50%;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.0) 0deg 7deg,rgba(255,214,120,.20) 9deg 11deg,rgba(255,214,120,0) 13deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 25%,transparent 55%);mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 25%,transparent 55%)}
+#glow{position:absolute;width:1200px;height:1200px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,206,100,.55) 0%,rgba(255,180,60,.18) 35%,transparent 65%)}
+canvas#fx{position:absolute;inset:0}
+
+/* jar */
+#jarWrap{position:absolute;left:0;top:0;width:684px;height:1197px;transform-origin:50% 50%;will-change:transform}
+#jar{position:absolute;inset:0;width:684px;height:1197px}
+#jarShadow{position:absolute;left:62px;width:560px;height:90px;top:1150px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,transparent 70%)}
+#podium{position:absolute;left:150px;width:780px;height:190px;opacity:0}
+#podium .top{position:absolute;left:0;top:0;width:780px;height:120px;border-radius:50%;
+  background:radial-gradient(ellipse at 40% 35%,#fffdf8 0%,#efe6d8 45%,#d9cbb3 100%);
+  box-shadow:inset 0 -6px 0 rgba(201,160,70,.9)}
+#podium .side{position:absolute;left:0;top:60px;width:780px;height:110px;border-radius:0 0 50% 50% / 0 0 60px 60px;
+  background:linear-gradient(90deg,#cfc1a6,#f3ece0 40%,#e2d6c0 70%,#bfae8e);box-shadow:inset 0 -4px 0 #c9a046;z-index:-1}
+
+/* hook */
+#knee{position:absolute;left:340px;top:250px;width:400px;height:520px}
+.bar{position:absolute;height:120px;background:linear-gradient(90deg,#f4c95c,#e3b553);}
+.hookLine{position:absolute;left:0;right:0;text-align:center;font-weight:800}
+
+/* text blocks */
+.pill{display:inline-block;padding:14px 46px;border-radius:999px;font-weight:600;font-size:46px;
+  background:linear-gradient(180deg,#f8dd94,#e0ad45);color:#1b2a14;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.6)}
+.pillDark{display:inline-block;padding:14px 40px;border-radius:999px;font-weight:500;font-size:40px;
+  background:rgba(11,19,10,.82);border:3px solid rgba(227,181,83,.85);color:#fbe7b0}
+
+/* benefits */
+.ben{position:absolute;width:320px;text-align:center}
+.ben .lb{white-space:nowrap}
+.ben .ic{width:168px;height:168px;margin:0 auto;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 28%,#fff7d6 0%,#f2cf78 40%,#c99433 80%,#9c6c1c 100%);
+  box-shadow:0 0 0 6px rgba(11,19,10,.9),0 0 0 9px rgba(227,181,83,.9),0 14px 40px rgba(0,0,0,.55),0 0 60px rgba(255,200,90,.35)}
+.ben .ic svg{position:absolute;inset:26px;width:116px;height:116px}
+.ben .lb{margin-top:22px;font-size:40px;line-height:1.18;font-weight:600;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.7)}
+.ben .lb b{display:block;font-weight:800;font-size:40px;color:#f6d98c;white-space:nowrap}
+#benLines{position:absolute;inset:0}
+
+/* ingredients */
+.ing{position:absolute;left:470px;width:570px;height:150px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(90deg,#fffaf0,#f7e7c2);box-shadow:0 10px 26px rgba(120,80,20,.25),inset 0 0 0 3px rgba(201,160,70,.75)}
+.ing img{position:absolute;left:0;top:0;width:200px;height:150px;object-fit:cover}
+.ing .tx{position:absolute;left:222px;top:24px;right:16px}
+.ing .th{font-size:42px;font-weight:700;color:#1f3317;line-height:1.15}
+.ing .en{font-size:26px;font-weight:500;color:#8a6a2a;letter-spacing:.5px}
+.ing .num{position:absolute;left:160px;top:96px;width:44px;height:44px;border-radius:50%;background:#1f3317;color:#f6d98c;font-weight:700;font-size:28px;text-align:center;line-height:44px}
+
+/* promo */
+#priceBanner{position:absolute;left:40px;width:1000px;height:250px;top:250px;border-radius:125px;overflow:hidden;
+  box-shadow:0 18px 50px rgba(80,50,10,.35),inset 0 0 0 5px #d7aa4b}
+#priceBanner .l{position:absolute;left:0;top:0;width:520px;height:100%;background:linear-gradient(180deg,#1b1b1b,#050505);
+  clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+#priceBanner .r{position:absolute;right:0;top:0;width:560px;height:100%;background:linear-gradient(160deg,#fff3c4,#e6b552 50%,#c08b2c)}
+#stamp{position:absolute;right:50px;top:470px;padding:6px 44px 14px;font-size:92px;font-weight:800;color:#fff;
+  background:linear-gradient(100deg,transparent 0 3%,#c4161f 6% 92%,transparent 96%);transform:rotate(-8deg);
+  text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#promoBar{position:absolute;left:0;right:0;top:1360px;height:130px;background:linear-gradient(90deg,#0b0b0b,#1c1c1c 50%,#0b0b0b);
+  border-top:4px solid #d7aa4b;border-bottom:4px solid #d7aa4b;display:flex;align-items:center;justify-content:center;gap:40px}
+
+/* cta */
+.btn{position:absolute;left:90px;width:900px;height:150px;border-radius:75px;display:flex;align-items:center;justify-content:center;gap:26px;
+  font-weight:700;font-size:56px}
+.btn.gold{background:linear-gradient(180deg,#fff0bd,#e9bb55 50%,#c18a2a);color:#16230f;box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.7)}
+.btn.dark{background:rgba(255,255,255,.06);border:4px solid #e3b553;color:#fbe7b0;font-weight:600;font-size:50px}
+.btn svg{width:70px;height:70px}
+#legal{position:absolute;left:60px;right:60px;top:1520px;text-align:center;font-size:26px;line-height:1.45;color:rgba(255,240,205,.78)}
+
+#flash{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:screen}
+#sweep{position:absolute;left:-600px;top:-400px;width:700px;height:2800px;transform:rotate(18deg);opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,230,160,.0) 10%,rgba(255,236,180,.95) 50%,rgba(255,230,160,0) 90%,transparent)}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,transparent 60%,rgba(0,0,0,.45) 100%)}
+#logo{position:absolute;left:44px;top:236px;padding:6px 26px 10px;border-radius:18px;font-style:italic;font-weight:600;font-size:40px;color:#3a2a0a;
+  background:linear-gradient(180deg,#fbe6a8,#d9a441);box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0}
+</style></head>
+<body>
+<div id="stage">
+  <div class="layer" id="bgDark"></div>
+  <div class="layer" id="bgLight"></div>
+  <div class="layer" id="bgPromo"></div>
+  <div class="layer" id="beams"></div>
+  <div id="rays"></div>
+  <div id="glow"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+
+  <!-- ================= HOOK ================= -->
+  <div class="scene" id="sHook">
+    <svg id="knee" viewBox="0 0 200 260">
+      <defs>
+        <radialGradient id="pain" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff3c0"/><stop offset=".35" stop-color="#ff9a2e" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bone" x1="0" x2="1"><stop offset="0" stop-color="#d9d6cc"/><stop offset=".45" stop-color="#fffdf6"/><stop offset="1" stop-color="#c9c4b6"/></linearGradient>
+      </defs>
+      <circle id="painGlow" cx="100" cy="132" r="90" fill="url(#pain)"/>
+      <!-- femur -->
+      <path d="M82 0 L118 0 L116 92 Q140 100 136 122 Q132 138 112 134 Q100 128 88 134 Q68 138 64 122 Q60 100 84 92 Z" fill="url(#bone)"/>
+      <!-- patella -->
+      <ellipse cx="140" cy="128" rx="13" ry="17" fill="url(#bone)"/>
+      <!-- tibia -->
+      <path d="M66 150 Q100 140 134 150 Q138 166 120 172 L116 260 L86 260 L82 172 Q62 166 66 150 Z" fill="url(#bone)"/>
+      <path d="M128 176 L136 178 L134 260 L126 260 Z" fill="url(#bone)" opacity=".9"/>
+    </svg>
+    <div class="hookLine gold shadowtxt" id="h1" style="top:800px;font-size:190px;line-height:1.1">ปวดเข่า?</div>
+    <div id="h2wrap" style="position:absolute;left:0;right:0;top:1040px;height:120px">
+      <div class="bar" id="h2bar" style="left:0;width:1080px"></div>
+      <div class="hookLine" id="h2" style="top:6px;font-size:80px;color:#14210f">ขึ้นลงบันไดลำบาก?</div>
+    </div>
+    <div id="h3wrap" style="position:absolute;left:0;right:0;top:1180px;height:120px">
+      <div class="bar" id="h3bar" style="left:0;width:1080px;background:#fff"></div>
+      <div class="hookLine" id="h3" style="top:6px;font-size:80px;color:#14210f">ข้อฝืด เดินไม่คล่อง?</div>
+    </div>
+    <div class="hookLine" id="h4" style="top:1350px;font-size:64px;font-weight:600;color:#fbe7b0">ดูแลข้อต่อจากภายใน ด้วย…</div>
+  </div>
+
+  <!-- ================= REVEAL ================= -->
+  <div class="scene" id="sReveal">
+    <div class="center shadowtxt" id="rvBrand" style="top:222px;font-size:54px;font-style:italic;font-weight:600;color:#f3d27e">Yumiko</div>
+    <div class="center gold shadowtxt" id="rvTitle" style="top:272px;font-size:118px;font-weight:800;line-height:1;letter-spacing:1px">BLACK SESAME</div>
+    <div class="center shadowtxt" id="rvSub" style="top:382px;font-size:60px;font-weight:600;letter-spacing:4px;color:#fff">MIX OIL <span style="font-style:italic;color:#f3d27e">Plus</span></div>
+    <div class="center" id="rvPill" style="top:1452px"><span class="pill">น้ำมันงาดำสกัดเย็น 5 ชนิด</span></div>
+  </div>
+
+  <!-- ================= BENEFITS ================= -->
+  <div class="scene" id="sBen">
+    <svg id="benLines" viewBox="0 0 1080 1920"></svg>
+    <div class="center shadowtxt" id="bnHead" style="top:236px">
+      <div style="font-size:52px;font-weight:500;color:#fbe7b0">ทานแล้ว</div>
+      <div class="gold" style="font-size:112px;font-weight:800;line-height:1.05">ดียังไง?</div>
+    </div>
+  </div>
+
+  <!-- ================= INGREDIENTS ================= -->
+  <div class="scene" id="sIng">
+    <div style="position:absolute;left:470px;top:250px;width:580px">
+      <div id="igH1" style="font-size:52px;font-weight:600;color:#1f3317;line-height:1.1">สารสกัด &amp; น้ำมัน<br>สกัดเย็นธรรมชาติ</div>
+      <div id="igH2" style="font-size:150px;font-weight:800;line-height:1;color:#1f3317;margin-top:6px">
+        <span style="background:linear-gradient(180deg,#e9bb55,#9c6c1c);-webkit-background-clip:text;background-clip:text;color:transparent">5</span> ชนิด</div>
+    </div>
+    <div id="ingCards"></div>
+    <div id="zero" style="position:absolute;left:60px;top:1400px;width:960px;height:96px;border-radius:48px;background:#1f3317;
+      display:flex;align-items:center;justify-content:center;gap:22px;color:#fbe7b0;font-size:36px;font-weight:500">
+      <span style="font-size:64px;font-weight:800;color:#f6d98c">0%</span> น้ำตาล · ไขมันทรานส์ · คอเลสเตอรอล</div>
+  </div>
+
+  <!-- ================= PROMO ================= -->
+  <div class="scene" id="sPromo">
+    <div id="priceBanner">
+      <div class="l"></div><div class="r"></div>
+      <div style="position:absolute;left:46px;top:30px;font-size:110px;font-weight:800;font-style:italic;color:#fff;line-height:1">1 กระปุก</div>
+      <div style="position:absolute;left:52px;top:166px;font-size:25px;font-weight:500;color:#e8e1cf;line-height:1.25">BLACK SESAME OIL MIX OIL PLUS<br>DIETARY SUPPLEMENT PRODUCT</div>
+      <div id="pPre" style="position:absolute;left:600px;top:22px;font-size:64px;font-weight:800;font-style:italic;color:#1b1b1b">เพียง</div>
+      <div id="pNum" style="position:absolute;left:560px;top:84px;font-size:150px;font-weight:900;font-style:italic;color:var(--red);line-height:1;letter-spacing:-2px;text-shadow:0 4px 0 rgba(255,255,255,.35)">290.-</div>
+    </div>
+    <div id="stamp">ส่งฟรี!</div>
+    <div id="promoBar">
+      <span class="gold" style="font-size:76px;font-weight:800;font-style:italic">เซตทดลอง</span>
+      <span style="width:3px;height:80px;background:#d7aa4b"></span>
+      <span style="font-size:64px;font-weight:700;font-style:italic">รวม 90 ซอฟท์เจล</span>
+    </div>
+  </div>
+
+  <!-- ================= CTA ================= -->
+  <div class="scene" id="sCta">
+    <div class="center gold shadowtxt" id="ctaHead" style="top:236px;font-size:150px;font-weight:800;line-height:1.05">สั่งซื้อเลย!</div>
+    <div class="center" id="ctaSub" style="top:410px;font-size:52px;font-weight:600;color:#fbe7b0">ราคาพิเศษ <span style="color:#fff;font-weight:800;font-size:64px">290.-</span> ส่งฟรี!</div>
+    <div class="btn gold" id="btn1" style="top:1150px">
+      <svg viewBox="0 0 64 64"><path d="M6 10h8l7 30h30l6-22H18" fill="none" stroke="#16230f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="52" r="5" fill="#16230f"/><circle cx="47" cy="52" r="5" fill="#16230f"/></svg>
+      <span id="btn1Text"></span></div>
+    <div class="btn dark" id="btn2" style="top:1330px">
+      <svg viewBox="0 0 64 64"><path d="M32 8C17 8 6 17 6 29c0 7 4 13 10 17l-2 10 11-6c2 .4 5 .6 7 .6 15 0 26-9 26-21S47 8 32 8z" fill="none" stroke="#f3d27e" stroke-width="5" stroke-linejoin="round"/><circle cx="21" cy="29" r="3.5" fill="#f3d27e"/><circle cx="32" cy="29" r="3.5" fill="#f3d27e"/><circle cx="43" cy="29" r="3.5" fill="#f3d27e"/></svg>
+      <span id="btn2Text"></span></div>
+    <div id="legal">ผลิตภัณฑ์เสริมอาหาร ไม่มีผลในการป้องกันหรือรักษาโรค<br>ควรกินอาหารหลากหลาย ครบ 5 หมู่ ในสัดส่วนที่เหมาะสมเป็นประจำ</div>
+  </div>
+
+  <!-- jar sits above scene text that is behind it, below overlays -->
+  <div id="podium"><div class="side"></div><div class="top"></div><div style="position:absolute;left:130px;top:34px;width:520px;height:64px;border-radius:50%;background:radial-gradient(ellipse,rgba(60,40,10,.55) 30%,transparent 70%)"></div></div>
+  <div id="jarWrap"><div id="jarShadow"></div><img id="jar" alt=""></div>
+  <div class="layer" id="sBenFront"></div>
+  <div class="layer" id="sIngFront"></div>
+  <div id="pointer" style="position:absolute;opacity:0;font-size:0">
+    <svg width="120" height="140" viewBox="0 0 60 70"><path d="M22 4c3 0 5 2 5 5v22l3-1c3-1 6 1 6 4v2l3-1c3 0 5 2 5 4v2l3-1c3 0 5 2 5 5v14c0 8-6 13-14 13h-6c-5 0-9-2-12-6L8 42c-2-3 0-6 3-6 2 0 3 1 5 3l1 1V9c0-3 2-5 5-5z" fill="#fff" stroke="#16230f" stroke-width="3"/></svg>
+  </div>
+  <div id="logo">Yumiko</div>
+  <div id="vignette"></div>
+  <div id="sweep"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+/* ======== editable copy ======== */
+const CONFIG = {
+  orderPrimary: 'กดตะกร้า สั่งซื้อได้เลย',
+  orderSecondary: 'ทักแชท สอบถาม / สั่งซื้อ',
+};
+const BENEFITS = [
+  {icon:'joint',  b:'บำรุงข้อต่อ', t:'และกระดูก'},
+  {icon:'heart',  b:'บำรุงหลอดเลือด', t:'และหัวใจ'},
+  {icon:'walk',   b:'เคลื่อนไหว', t:'คล่องตัว'},
+  {icon:'omega',  b:'โอเมก้า-3', t:'บำรุงสมอง'},
+  {icon:'shield', b:'ต้านอนุมูล', t:'อิสระ (วิตามินอี)'},
+  {icon:'skin',   b:'ผิวพรรณ', t:'ดูสุขภาพดี'},
+];
+const INGREDIENTS = [
+  {img:'ing_black_sesame', th:'สารสกัดงาดำ', en:'Black Sesame Extract'},
+  {img:'ing_sesame_oil',   th:'น้ำมันงาธรรมชาติ', en:'Natural Sesame Oil'},
+  {img:'ing_rice_oil',     th:'น้ำมันรำข้าว', en:'Natural Rice Bran Oil'},
+  {img:'ing_perilla_oil',  th:'น้ำมันงาขี้ม่อน', en:'Natural Perilla Oil'},
+  {img:'ing_vitamin_e',    th:'วิตามินอีธรรมชาติ', en:'D-Alpha Tocopheryl'},
+];
+
+/* ======== icon set (dark green on gold) ======== */
+const G='#1f3317';
+const ICONS = {
+  joint:`<svg viewBox="0 0 100 100"><path d="M40 4h20v30q12 4 10 14-2 8-12 6-8-3-16 0-10 2-12-6-2-10 10-14z" fill="${G}"/><ellipse cx="74" cy="50" rx="6" ry="8" fill="${G}"/><path d="M30 60q20-6 40 0 2 8-8 11v26H42V71q-10-3-12-11z" fill="${G}"/></svg>`,
+  heart:`<svg viewBox="0 0 100 100"><path d="M50 88C18 64 8 48 12 32 16 16 36 12 50 28 64 12 84 16 88 32 92 48 82 64 50 88z" fill="${G}"/><path d="M18 50h18l6-12 8 24 7-16 4 4h22" fill="none" stroke="#f6d98c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+  walk:`<svg viewBox="0 0 100 100"><circle cx="58" cy="13" r="9" fill="${G}"/><path d="M52 27 38 52l12 8-8 32M52 27l6 30 16 34M52 27 70 44l14-2M44 38 26 46l-6 16" fill="none" stroke="${G}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  omega:`<svg viewBox="0 0 100 100"><path d="M50 4C38 24 20 42 20 62a30 30 0 0060 0C80 42 62 24 50 4z" fill="${G}"/><text x="50" y="76" text-anchor="middle" font-family="Kanit" font-weight="800" font-size="34" fill="#f6d98c">Ω3</text></svg>`,
+  shield:`<svg viewBox="0 0 100 100"><path d="M50 6 86 18v28c0 24-16 40-36 48C30 86 14 70 14 46V18z" fill="${G}"/><path d="M32 50l12 12 24-26" fill="none" stroke="#f6d98c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  skin:`<svg viewBox="0 0 100 100"><path d="M44 10l7 22 22 7-22 7-7 22-7-22-22-7 22-7z" fill="${G}"/><path d="M76 54l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="${G}"/><path d="M22 66l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${G}"/></svg>`,
+};
+
+/* ======== math helpers ======== */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const prog=(t,s,d)=>clamp((t-s)/d);
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eElastic=x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+const $=id=>document.getElementById(id);
+
+let TL=null;
+const FPS=30;
+const S=()=>TL.scenes;
+
+/* visibility of a scene window with short fades */
+function win(t,[a,b],fin=.25,fout=.25){
+  if(t<a-fin||t>b+fout) return 0;
+  return Math.min(clamp((t-(a-fin))/fin), clamp(((b+fout)-t)/fout));
+}
+
+/* ======== build dynamic DOM ======== */
+function build(){
+  const front=$('sBenFront');
+  BENEFITS.forEach((b,i)=>{
+    const d=document.createElement('div');d.className='ben';d.id='ben'+i;
+    d.innerHTML=`<div class="ic">${ICONS[b.icon]}</div><div class="lb"><b>${b.b}</b>${b.t}</div>`;
+    front.appendChild(d);
+  });
+  const ic=$('ingCards');
+  INGREDIENTS.forEach((g,i)=>{
+    const d=document.createElement('div');d.className='ing';d.id='ing'+i;d.style.top=(560+i*164)+'px';
+    d.innerHTML=`<img src="../assets/img/${g.img}.jpg"><div class="num">${i+1}</div><div class="tx"><div class="th">${g.th}</div><div class="en">${g.en}</div></div>`;
+    ic.appendChild(d);
+  });
+  $('btn1Text').textContent=CONFIG.orderPrimary;
+  $('btn2Text').textContent=CONFIG.orderSecondary;
+}
+
+/* benefit layout: 3 left, 3 right around the jar */
+const BEN_POS=[[10,560],[750,560],[10,860],[750,860],[10,1160],[750,1160]];
+const BEN_T0=9.0, BEN_DT=1.25;
+
+/* ======== jar layout keyframes: [time, centerX, centerY, scale, opacity] ======== */
+const JAR_KEYS=[
+  [3.55, 540, 1010, .35, 0],
+  [3.75, 540, 990, .62, 1],
+  [5.0,  540, 965, .78, 1],
+  [8.4,  540, 965, .78, 1],
+  [9.0,  540, 930, .60, 1],
+  [19.3, 540, 930, .60, 1],
+  [19.9, 245, 980, .56, 1],
+  [25.3, 245, 980, .56, 1],
+  [25.9, 540, 915, .60, 1],
+  [31.3, 540, 915, .60, 1],
+  [31.9, 540, 820, .50, 1],
+  [37.0, 540, 820, .50, 1],
+];
+function jarLayout(t){
+  if(t<=JAR_KEYS[0][0]) return {x:540,y:1010,s:.35,o:0};
+  for(let i=0;i<JAR_KEYS.length-1;i++){
+    const a=JAR_KEYS[i],b=JAR_KEYS[i+1];
+    if(t>=a[0]&&t<=b[0]){
+      const p=(i===0||i===1)?eOut((t-a[0])/(b[0]-a[0])):eInOut((t-a[0])/(b[0]-a[0]));
+      return {x:lerp(a[1],b[1],p),y:lerp(a[2],b[2],p),s:lerp(a[3],b[3],p),o:lerp(a[4],b[4],p)};
+    }
+  }
+  const z=JAR_KEYS[JAR_KEYS.length-1];return {x:z[1],y:z[2],s:z[3],o:z[4]};
+}
+
+/* ======== particles ======== */
+function drawFx(t,mode){
+  const c=$('fx'),g=c.getContext('2d');g.clearRect(0,0,1080,1920);
+  if(mode<=0) return;
+  for(let i=0;i<70;i++){
+    const sp=40+rnd(i)*90, x=rnd(i+3)*1080+Math.sin(t*.6+i)*30;
+    let y=(rnd(i+7)*2200 - t*sp)%2200; if(y<0) y+=2200; y-=140;
+    const r=2+rnd(i+11)*(i%7===0?14:6);
+    const tw=.35+.65*Math.abs(Math.sin(t*1.7+i*1.3));
+    const a=mode*tw*(i%7===0?.28:.75);
+    const gr=g.createRadialGradient(x,y,0,x,y,r*2.4);
+    gr.addColorStop(0,`rgba(255,240,190,${a})`);gr.addColorStop(.4,`rgba(255,200,90,${a*.6})`);gr.addColorStop(1,'rgba(255,190,80,0)');
+    g.fillStyle=gr;g.beginPath();g.arc(x,y,r*2.4,0,Math.PI*2);g.fill();
+  }
+}
+/* sparkle burst at (x,y) */
+function burst(g,t,t0,x,y,n=14,R=220){
+  const p=prog(t,t0,.7); if(p<=0||p>=1) return;
+  for(let i=0;i<n;i++){
+    const ang=i/n*Math.PI*2+rnd(i)*.4, d=eOut(p)*R*(.6+rnd(i+5)*.6);
+    const px=x+Math.cos(ang)*d, py=y+Math.sin(ang)*d, a=1-p, s=10*(1-p)+3;
+    g.fillStyle=`rgba(255,236,170,${a})`;
+    g.beginPath();g.moveTo(px,py-s*2);g.lineTo(px+s*.5,py-s*.5);g.lineTo(px+s*2,py);g.lineTo(px+s*.5,py+s*.5);
+    g.lineTo(px,py+s*2);g.lineTo(px-s*.5,py+s*.5);g.lineTo(px-s*2,py);g.lineTo(px-s*.5,py-s*.5);g.fill();
+  }
+}
+
+/* ======== main frame renderer ======== */
+async function renderFrame(f){
+  const t=f/FPS, sc=S();
+  const set=(id,css)=>Object.assign($(id).style,css);
+
+  /* --- backgrounds --- */
+  const light=win(t,sc.ingredients,.3,.3);
+  const promoBg=win(t,sc.promo,.3,.3);
+  set('bgLight',{opacity:light});
+  set('bgPromo',{opacity:promoBg});
+  set('beams',{opacity:promoBg*.9, transform:`translateX(${Math.sin(t*.5)*30}px)`});
+  const darkMode=1-Math.max(light,promoBg);
+  set('rays',{opacity:(t>=3.6?1:0)*darkMode*(.55+.25*Math.sin(t*2)), transform:`rotate(${t*9}deg)`});
+
+  /* --- jar --- */
+  const L=jarLayout(t);
+  const jf=Math.max(Math.round(TL.jarVisibleFrom*FPS)-1,f);
+  const jar=$('jar');
+  if(t>=TL.jarVisibleFrom-0.05){
+    const src=`../build/jar/f${String(jf).padStart(4,'0')}.webp`;
+    if(!jar.src.endsWith(src.slice(2))){jar.src=src; try{await jar.decode()}catch(e){}}
+  }
+  const bob=Math.sin(t*1.6)*6*(t>5?1:0)*(1-win(t,S().promo,.3,.3));
+  set('jarWrap',{transform:`translate(${L.x-342}px,${L.y-598+bob}px) scale(${L.s})`,opacity:L.o});
+  set('jarShadow',{opacity:(1-promoBg)*.9});
+  set('glow',{left:(L.x-600)+'px',top:(L.y-600)+'px',opacity:L.o*darkMode*(.75+.2*Math.sin(t*3)),transform:`scale(${L.s*1.25})`});
+  set('jar',{filter:`drop-shadow(0 0 ${darkMode*40}px rgba(255,190,80,${.35*darkMode})) drop-shadow(0 30px 40px rgba(0,0,0,.35))`});
+
+  /* --- particles --- */
+  drawFx(t,(t>=3.6?1:.35)*Math.max(darkMode,.5));
+  const g=$('fx').getContext('2d');
+
+  /* ===== HOOK ===== */
+  const vh=win(t,sc.hook,0,.15);
+  set('sHook',{opacity:vh});
+  if(vh>0){
+    const kp=eOut(prog(t,0,.6));
+    set('knee',{opacity:kp,transform:`translateY(${(1-kp)*60}px) scale(${.9+.1*kp})`});
+    const pulse=.55+.45*Math.abs(Math.sin(t*5));
+    document.getElementById('painGlow').setAttribute('r',70+40*pulse);
+    document.getElementById('painGlow').style.opacity=prog(t,.3,.4);
+    const p1=eBack(prog(t,.25,.45));
+    set('h1',{opacity:prog(t,.25,.15),transform:`scale(${.5+.5*p1})`});
+    const b2=eOut(prog(t,.85,.4)), x2=eOut(prog(t,1.0,.4));
+    set('h2bar',{transform:`translateX(${(b2-1)*1080}px)`});
+    set('h2',{opacity:x2,transform:`translateX(${(1-x2)*-120}px)`});
+    const b3=eOut(prog(t,1.55,.4)), x3=eOut(prog(t,1.7,.4));
+    set('h3bar',{transform:`translateX(${(1-b3)*1080}px)`});
+    set('h3',{opacity:x3,transform:`translateX(${(1-x3)*120}px)`});
+    const p4=eOut(prog(t,2.5,.5));
+    set('h4',{opacity:p4,transform:`translateY(${(1-p4)*30}px)`});
+  }
+
+  /* ===== REVEAL ===== */
+  const vr=win(t,sc.reveal,.05,.3);
+  set('sReveal',{opacity:vr});
+  if(vr>0){
+    const pb=eOut(prog(t,4.3,.5)), pt=eBack(prog(t,4.5,.55)), ps=eOut(prog(t,4.8,.5)), pp=eBack(prog(t,5.4,.5));
+    set('rvBrand',{opacity:pb,transform:`translateY(${(1-pb)*-30}px)`});
+    set('rvTitle',{opacity:prog(t,4.5,.2),transform:`scale(${.6+.4*pt})`,letterSpacing:`${lerp(30,1,eOut(prog(t,4.5,.7)))}px`});
+    set('rvSub',{opacity:ps,transform:`translateY(${(1-ps)*30}px)`});
+    set('rvPill',{opacity:prog(t,5.4,.2),transform:`scale(${pp})`});
+  }
+
+  /* ===== BENEFITS ===== */
+  const vb=win(t,sc.benefits,.3,.3);
+  set('sBen',{opacity:vb}); set('sBenFront',{opacity:vb});
+  if(vb>0){
+    const ph=eBack(prog(t,8.6,.5));
+    set('bnHead',{opacity:prog(t,8.6,.2),transform:`scale(${.7+.3*ph})`});
+    let lines='';
+    BENEFITS.forEach((b,i)=>{
+      const t0=BEN_T0+i*BEN_DT, p=prog(t,t0,.55), e=eBack(p);
+      const [x,y]=BEN_POS[i];
+      const float=Math.sin(t*2+i)*5*(p>=1?1:0);
+      set('ben'+i,{left:x+'px',top:y+'px',opacity:clamp(p*3),transform:`translateY(${float}px) scale(${.2+.8*e})`});
+      // connector from jar edge to icon
+      const left=x<540, ix=x+160+(left?84:-84), iy=y+84, jx=left?420:660, jy=iy+(930-iy)*.25;
+      const lp=eOut(prog(t,t0-.15,.4));
+      if(lp>0){
+        const ex=lerp(jx,ix,lp), ey=lerp(jy,iy,lp);
+        lines+=`<line x1="${jx}" y1="${jy}" x2="${ex}" y2="${ey}" stroke="#f3d27e" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".85"/>`
+              +`<circle cx="${jx}" cy="${jy}" r="9" fill="#fff4c8"/>`;
+      }
+      burst(g,t,t0+.1,x+160,y+84,12,170);
+    });
+    $('benLines').innerHTML=lines;
+  }
+
+  /* ===== INGREDIENTS ===== */
+  const vi=win(t,sc.ingredients,.3,.3);
+  set('sIng',{opacity:vi});
+  if(vi>0){
+    const h1=eOut(prog(t,19.6,.5)), h2=eBack(prog(t,19.9,.5));
+    set('igH1',{opacity:h1,transform:`translateY(${(1-h1)*30}px)`});
+    set('igH2',{opacity:prog(t,19.9,.2),transform:`scale(${.6+.4*h2})`,transformOrigin:'0 50%'});
+    INGREDIENTS.forEach((_,i)=>{
+      const p=eOut(prog(t,20.4+i*.45,.55));
+      set('ing'+i,{opacity:p,transform:`translateX(${(1-p)*640}px)`});
+    });
+    const z=eBack(prog(t,23.2,.5));
+    set('zero',{opacity:prog(t,23.2,.2),transform:`scale(${.6+.4*z})`});
+  }
+
+  /* ===== PROMO ===== */
+  const vp=win(t,sc.promo,.3,.3);
+  set('sPromo',{opacity:vp});
+  set('podium',{opacity:vp, top:(915+.60*598-62)+'px'});
+  if(vp>0){
+    const pb=eOut(prog(t,25.7,.5));
+    set('priceBanner',{opacity:pb,transform:`translateY(${(1-pb)*-80}px)`});
+    // price slam with shake
+    const ps=prog(t,26.6,.35), shake=t>26.95&&t<27.25?Math.sin(t*90)*10*(1-(t-26.95)/.3):0;
+    set('pNum',{opacity:clamp(ps*4),transform:`translateX(${shake}px) scale(${lerp(2.4,1,eOut(ps))})`});
+    set('pPre',{opacity:prog(t,26.3,.25)});
+    const st=eElastic(prog(t,27.4,.8));
+    set('stamp',{opacity:prog(t,27.4,.1),transform:`rotate(-8deg) scale(${st})`});
+    const bar=eOut(prog(t,28.1,.5));
+    set('promoBar',{opacity:bar,transform:`scaleX(${.3+.7*bar})`});
+    burst(g,t,26.95,800,390,18,260);
+  }
+
+  /* ===== CTA ===== */
+  const vc=win(t,sc.cta,.3,0);
+  set('sCta',{opacity:vc});
+  if(vc>0){
+    const h=eBack(prog(t,31.6,.5));
+    set('ctaHead',{opacity:prog(t,31.6,.2),transform:`scale(${.5+.5*h})`});
+    const s=eOut(prog(t,32.0,.5)); set('ctaSub',{opacity:s,transform:`translateY(${(1-s)*20}px)`});
+    const b1=eBack(prog(t,32.6,.5)), pulse=1+.04*Math.sin((t-33)*6)*(t>33?1:0);
+    set('btn1',{opacity:prog(t,32.6,.2),transform:`scale(${b1*pulse})`});
+    const b2=eBack(prog(t,33.0,.5));
+    set('btn2',{opacity:prog(t,33.0,.2),transform:`scale(${b2})`});
+    set('legal',{opacity:prog(t,33.4,.5)});
+    const pp=prog(t,33.6,.4);
+    set('pointer',{opacity:pp,left:'820px',top:(1200+Math.abs(Math.sin((t-33.6)*4))*-30+(1-eOut(pp))*120)+'px'});
+    burst(g,t,32.6,540,1225,16,300);
+  } else set('pointer',{opacity:0});
+
+  /* logo badge (top-left) whenever the jar scenes are on, except where a title already shows the brand */
+  set('logo',{opacity:clamp(Math.max(vb,vi))*.95});
+
+  /* ===== transitions ===== */
+  // white flash at reveal
+  const fl=t<3.6?eIn(prog(t,3.35,.25)):1-eOut(prog(t,3.6,.7));
+  set('flash',{opacity:clamp(fl)});
+  // gold sweep at other scene cuts
+  let sw=-1;
+  for(const k of ['benefits','ingredients','promo','cta']){const c=sc[k][0]; if(t>c-.35&&t<c+.35) sw=(t-(c-.35))/.7;}
+  if(sw>=0) set('sweep',{opacity:Math.sin(sw*Math.PI),transform:`translateX(${lerp(-200,1900,eInOut(sw))}px) rotate(18deg)`});
+  else set('sweep',{opacity:0});
+  return true;
+}
+
+async function init(){
+  TL=await (await fetch('../build/timeline.json')).json();
+  build();
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+  window.READY=true;
+}
+window.renderFrame=renderFrame;
+init();
+</script>
+</body></html>
