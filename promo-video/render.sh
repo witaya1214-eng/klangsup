@@ -3,7 +3,9 @@
 # Needs: python3 (numpy, pillow, opencv-python-headless, scipy), node + playwright (chromium), ffmpeg.
 set -euo pipefail
 cd "$(dirname "$0")"
-export NODE_PATH="${NODE_PATH:-$(npm root -g)}"
+# uses ./node_modules/playwright (npm install); falls back to a global install
+[ -d node_modules/playwright ] || export NODE_PATH="${NODE_PATH:-$(npm root -g)}"
+mkdir -p build
 
 python3 tools/timeline.py                 # build/timeline.json
 node tools/shot_back.js                   # build/back_label.png (back of the label)

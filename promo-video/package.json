@@ -1,0 +1,19 @@
+{
+  "name": "yumiko-black-sesame-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vertical promo video (1080x1920) for Yumiko Black Sesame Mix Oil Plus: 3D rotating jar + Thai motion graphics, rendered with Playwright + ffmpeg",
+  "scripts": {
+    "setup": "npx playwright install chromium",
+    "timeline": "python3 tools/timeline.py",
+    "back-label": "node tools/shot_back.js",
+    "jar": "python3 tools/render_jar.py",
+    "audio": "python3 tools/make_audio.py",
+    "stills": "node tools/capture.js stills",
+    "capture": "node tools/capture.js video",
+    "render": "bash render.sh"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}
