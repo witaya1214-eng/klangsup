@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOSS AI Studio</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- แถบซ้าย: ห้องแชต / โปรเจกต์ / ทีม -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">B</div>
+      <div>
+        <div class="brand-name">BOSS AI Studio</div>
+        <div class="badge-mock" title="Phase 1: AI ทุกตัวทำงานแบบจำลอง ยังไม่ได้เชื่อมต่อจริง">MOCK MODE</div>
+      </div>
+    </div>
+    <div class="side-scroll">
+      <div id="roomGroups"></div>
+      <button class="side-add" id="btnNewRoom">＋ สร้างห้อง / โปรเจกต์</button>
+      <div class="side-title">ทีม AI</div>
+      <div id="teamList"></div>
+    </div>
+    <div class="side-footer">
+      <div class="boss-chip"><span class="avatar sm" style="--c:#c9a84c">B</span><div><b>BOSS</b><small>เจ้าของบริษัท</small></div></div>
+      <div class="side-actions">
+        <button class="icon-btn" id="btnTheme" title="สลับโหมดมืด/สว่าง">🌓</button>
+        <button class="icon-btn" id="btnSettings" title="ตั้งค่า">⚙</button>
+        <button class="icon-btn danger" id="btnStop" title="หยุดฉุกเฉิน: หยุด AI ทุกตัวทันที">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ตรงกลาง: บทสนทนา -->
+  <main class="chat">
+    <header class="chat-head">
+      <div class="room-title">
+        <span id="roomIcon" class="room-icon"></span>
+        <div>
+          <div id="roomName" class="room-name"></div>
+          <div id="roomDesc" class="room-desc"></div>
+        </div>
+      </div>
+      <div class="head-actions">
+        <div id="memberStack" class="member-stack" title="สมาชิกในห้อง"></div>
+        <button class="btn ghost" id="btnMembers">สมาชิก</button>
+        <button class="btn ghost" id="btnMeeting">📋 ประชุมทีม</button>
+        <button class="btn ghost hidden" id="btnReport">📊 สร้างรายงานวันนี้</button>
+        <button class="icon-btn" id="btnPanel" title="แสดง/ซ่อนแถบขวา">▥</button>
+      </div>
+    </header>
+    <div class="stop-banner hidden" id="stopBanner">⛔ ระบบอยู่ในสถานะหยุดฉุกเฉิน — AI จะไม่ทำงานจนกว่าจะปลดล็อก <button class="btn sm" id="btnUnstop">ปลดล็อก</button></div>
+    <div class="messages" id="messages"></div>
+    <div class="composer-wrap">
+      <div class="suggestions" id="suggestions"></div>
+      <div class="attach-row" id="attachRow"></div>
+      <div class="composer">
+        <div class="mode-switch" id="modeSwitch" role="tablist">
+          <button data-mode="chat" class="active" title="แชตปกติ: AI ตอบเฉพาะตัวที่ถูก @ เรียก">💬 แชต</button>
+          <button data-mode="meeting" title="ประชุมทีม: สมาชิก AI ทุกตัวในห้องให้ความเห็น 1 รอบ">📋 ประชุมทีม</button>
+          <button data-mode="pipeline" title="สั่งงาน Pipeline: ส่งต่องานอัตโนมัติตามลำดับ แล้วส่งให้ BOSS อนุมัติ">🧭 Pipeline</button>
+        </div>
+        <div class="input-row">
+          <button class="icon-btn" id="btnAttach" title="แนบภาพ วิดีโอ หรือเอกสาร">📎</button>
+          <input type="file" id="fileInput" multiple hidden accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.md,.zip">
+          <div class="input-box">
+            <textarea id="input" rows="1" placeholder="พิมพ์ข้อความ… ใช้ @ เพื่อเรียก AI (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)"></textarea>
+            <div class="mention-pop hidden" id="mentionPop"></div>
+          </div>
+          <button class="btn primary" id="btnSend">ส่ง</button>
+        </div>
+      </div>
+    </div>
+    <div class="drop-overlay hidden" id="dropOverlay">วางไฟล์เพื่อแนบ</div>
+  </main>
+
+  <!-- แถบขวา: งาน / ไฟล์ / ค่าใช้จ่าย -->
+  <aside class="panel" id="panel">
+    <div class="tabs" id="panelTabs">
+      <button data-tab="jobs" class="active">งาน</button>
+      <button data-tab="files">ไฟล์ผลงาน</button>
+      <button data-tab="budget">ค่าใช้จ่าย</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+</div>
+
+<div class="modal-back hidden" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="toasts" id="toasts"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

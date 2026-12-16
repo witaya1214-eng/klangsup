@@ -1,0 +1,13 @@
+{
+  "name": "boss-ai-studio",
+  "version": "0.1.0",
+  "description": "BOSS AI Studio — Multi-Agent AI Workspace (Phase 1, Mock Mode)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "check-env": "node scripts/check-env.js"
+  }
+}
